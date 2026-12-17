@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Input Switcher: change monitor inputs from Linux</title>
+<meta name="description" content="Switch your monitor between HDMI, DisplayPort and other inputs from your Linux desktop.">
+<meta property="og:title" content="Monitor Input Switcher: change monitor inputs from Linux">
+<meta property="og:description" content="Switch your monitor between HDMI, DisplayPort and other inputs from your Linux desktop.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="brand" href="#main"><img src="assets/icon.svg" alt="" width="36" height="36">Monitor Input Switcher</a>
+  <nav aria-label="Main"><a href="#install">Install</a><a href="#help">Help</a><a href="https://github.com/sclarady/Monitor-Input-Switcher">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <h1>Change your monitor’s input without reaching for its buttons.</h1>
+  <p class="lead">One monitor, two computers? Pick HDMI, DisplayPort or USB-C from a small window on your KDE desktop.</p>
+  <a class="button" href="downloads/monitor-input-switcher.zip">Download the ZIP</a>
+  <p class="fine">Made for KDE, on Wayland or X11. Your monitor needs to support DDC/CI.</p>
+  <figure class="mon"><img src="assets/app.png" width="1040" height="250" alt="Monitor Input Switcher window with a monitor list, an input list and a Switch input button"></figure>
+</div></div>
+<section id="install"><div class="wrap"><h2>Install it</h2><ol class="steps">
+<li><h3>Turn on DDC/CI</h3><p>Look for it in your monitor’s own on-screen menu. Some monitors have it on already and show no setting.</p></li>
+<li><h3>Install what it needs</h3><p>Run this in a terminal:</p><div class="cmd"><code>sudo apt install ddcutil python3-pyqt6</code><button type="button">Copy</button></div></li>
+<li><h3>Download and install</h3><p><a href="downloads/monitor-input-switcher.zip">Download the ZIP</a> and extract it. Open a terminal in the extracted folder (F4 in Dolphin) and run:</p><div class="cmd"><code>bash install.sh</code><button type="button">Copy</button></div></li>
+<li><h3>Switch</h3><p>Open Monitor Input Switcher from the application menu, choose an input and click <strong>Switch input</strong>. The first time, have the other source plugged in and turned on.</p></li>
+</ol></div></section>
+<section class="alt"><div class="wrap"><h2>Getting back</h2><p class="gap">Some monitors stop answering this computer once they leave its input. If yours does, use the monitor’s button to come back, or similar software on the other computer.</p></div></section>
+<section id="help"><div class="wrap"><h2>Help</h2><div class="help"><details><summary>It finds no monitors</summary><p>Check that DDC/CI is on, then run <code>ddcutil detect</code> in a terminal. If it says i2c-dev is missing, run this and try again:</p><div class="cmd"><code>sudo modprobe i2c-dev</code><button type="button">Copy</button></div><p>Some docks, KVM switches and adapters block DDC/CI. Try a cable straight from the computer to the monitor.</p></details><details><summary>My input isn’t in the list</summary><p>Click <strong>Enter input code</strong> and type the code for your monitor’s input. Codes differ by model, especially for USB-C.</p></details><details><summary>It won’t open</summary><p>The <a href="https://github.com/sclarady/Monitor-Input-Switcher#troubleshooting">troubleshooting steps on GitHub</a> give the app its own copy of PyQt6, which usually fixes this.</p></details><details><summary>How do I remove it?</summary><p>In <code>~/.local/share</code>, delete the <code>monitor-input-switcher</code> folder and <code>applications/monitor-input-switcher.desktop</code>.</p></details></div><p class="report">Found a problem? <a href="https://github.com/sclarady/Monitor-Input-Switcher/issues">Report it on GitHub</a>.</p></div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 Shawn M. Clarady. Free software under the GPL-3.0 license, with no warranty.</p><p><a href="https://github.com/sclarady/Monitor-Input-Switcher">Source code</a></p></div></footer>
+<script src="page.js"></script>
+</body>
+</html>
